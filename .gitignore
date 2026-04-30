@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# Data
+data/raw/
+data/interim/
+!data/interim/.gitkeep
+!data/raw/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+*.DS_Store
+.AppleDouble
+.LSOverride
+
+# Frontend
+icarus-frontend/node_modules/
+icarus-frontend/dist/
+icarus-frontend/.env
+icarus-frontend/.env.local
+icarus-frontend/.env.development.local
+icarus-frontend/.env.test.local
+icarus-frontend/.env.production.local

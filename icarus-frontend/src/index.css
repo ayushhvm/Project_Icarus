@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-bg-card-hover: var(--bg-card-hover);
+  --color-border: var(--border);
+  --color-border-accent: var(--border-accent);
+  
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-glow: var(--accent-glow);
+  
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-ui: var(--font-ui);
+}
+
+:root {
+  --bg-primary: #080808;
+  --bg-secondary: #0f0f0f;
+  --bg-card: #141414;
+  --bg-card-hover: #1a1a1a;
+  --border: #1f1f1f;
+  --border-accent: #2a2a2a;
+
+  --text-primary: #f0ede8;        /* warm off-white, not pure white */
+  --text-secondary: #8a8580;      /* muted warm grey */
+  --text-tertiary: #4a4845;       /* very muted */
+
+  --accent-primary: #e8624a;      /* solar orange-red — Icarus's sun */
+  --accent-secondary: #c4956a;    /* warm gold */
+  --accent-blue: #4a8fe8;         /* data blue for charts */
+  --accent-glow: rgba(232, 98, 74, 0.12);
+
+  --success: #5a9e6f;
+  --warning: #c4956a;
+  --danger: #e8624a;
+
+  --grain-opacity: 0.035;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Mono', monospace;
+  --font-ui: 'DM Sans', sans-serif;
+  
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+/* Base styles to prevent scrollbar jumping */
+html {
+  overflow-y: scroll;
+}
+
+/* Film Grain Overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-accent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
